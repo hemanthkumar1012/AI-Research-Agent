@@ -713,6 +713,7 @@ sup.cite:hover { text-decoration: underline; }
 }
 @media (max-width: 720px) {
   .land-nav { display: none; }
+  .land-cta { margin-left: auto; }
   .price-grid, .feat-grid, .hero-chips, .steps-row, .proj-grid, .set-grid { grid-template-columns: 1fr; }
   .app-main { padding: 18px 14px 50px; }
   .topbar { padding: 10px 14px; }

@@ -170,7 +170,8 @@ function md(src) {
     for (let n = 0; n < lines.length; n++) {
         const line = lines[n].trimEnd();
         if (line.trim().startsWith("|") && /^\s*\|?[\s:|-]*-{2,}[\s:|-]*$/.test(lines[n + 1] || "")) {
-            flushP(); closeLists();
+            flushP();
+            closeLists();
             out.push(`<div class="md-table"><table><thead><tr>${cells(line).map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`);
             for (n += 2; n < lines.length && lines[n].trim().startsWith("|"); n++)
                 out.push(`<tr>${cells(lines[n]).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`);
