@@ -1055,3 +1055,36 @@ h1, h2, h3, h4, .brand, .stat-big strong, .rep-stat-num, .prog-meter strong, .pr
 .smap-none { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 140px; color: var(--ink-3); font-size: 13.5px; }
 .smap-none .icn { color: var(--green-400); }
 @media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr; } .cmp-divider { padding: 0; } }
+
+/* ═══ PHONES: nothing wider than the screen, controls big enough to tap ═══ */
+@media (max-width: 720px) {
+  .hero-in, .hero-copy, .app-main, .rep-overview-grid > *, .home-grid > * { min-width: 0; }
+  .hero-in { grid-template-columns: minmax(0, 1fr); }
+  .landing { overflow-x: clip; }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-actions .v-btn { flex: 1 1 auto; justify-content: center; }
+  .land-head-in { gap: 10px; }
+  .topbar { gap: 8px; }
+  .topbar-search { width: 40px; height: 40px; min-width: 40px; padding: 0; justify-content: center; flex: none; }
+  .topbar .v-iconbtn, .topbar .avatar { width: 40px; height: 40px; flex: none; }
+  .ws-btn { min-width: 0; min-height: 40px; }
+  .ws-name { max-width: none; white-space: nowrap; }
+  .v-btn, .v-iconbtn, .kb-chip { min-height: 40px; }
+  .v-iconbtn { min-width: 40px; }
+  .v-input, .ask-input, select, textarea { font-size: 16px; }
+  .rep-topline { align-items: stretch; }
+  .rep-actions { flex-wrap: wrap; }
+  .ask-dock { right: 8px; max-width: calc(100vw - 16px); }
+  .md, .rep-body, .v-card { overflow-wrap: anywhere; }
+}
+@media (max-width: 720px) {
+  .send-btn { width: 44px; min-width: 44px; height: 44px; flex: none; align-self: flex-end; }
+  .side-link { min-height: 44px; }
+}
+
+/* tables inside reports */
+.md-table { overflow-x: auto; margin: 14px 0; border: 1px solid var(--line); border-radius: 12px; }
+.md-table table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.md-table th, .md-table td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--line-2); min-width: 84px; overflow-wrap: normal; }
+.md-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 720px) { .topbar-search .icn { display: inline-flex; } }

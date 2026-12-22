@@ -142,8 +142,18 @@ export function md(src: string): string {
     if (inOl) { out.push("</ol>"); inOl = false; }
   };
 
-  for (const raw of lines) {
-    const line = raw.trimEnd();
+  const cells = (t: string): string[] => t.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n].trimEnd();
+    if (line.trim().startsWith("|") && /^\s*\|?[\s:|-]*-{2,}[\s:|-]*$/.test(lines[n + 1] || "")) {
+      flushP(); closeLists();
+      out.push(`<div class="md-table"><table><thead><tr>${cells(line).map(c => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`);
+      for (n += 2; n < lines.length && lines[n].trim().startsWith("|"); n++)
+        out.push(`<tr>${cells(lines[n]).map(c => `<td>${inline(c)}</td>`).join("")}</tr>`);
+      out.push("</tbody></table></div>");
+      n--;
+      continue;
+    }
     const hm = /^(#{1,4})\s+(.*)/.exec(line);
     if (hm) { flushP(); closeLists(); out.push(`<h${hm[1].length + 1}>${inline(hm[2])}</h${hm[1].length + 1}>`); continue; }
     if (/^[-*]\s+/.test(line)) {
